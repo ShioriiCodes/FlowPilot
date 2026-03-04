@@ -13,6 +13,16 @@
         <div class="rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
             <x-auth-session-status class="mb-4 text-sm text-emerald-600" :status="session('status')" />
 
+            @if($errors->has('email'))
+                @php $emailError = $errors->first('email'); $isThrottle = str_contains(strtolower($emailError), 'wait') || str_contains(strtolower($emailError), 'retry'); @endphp
+                @if($isThrottle)
+                    <div class="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+                        <p class="font-medium">Too many reset requests</p>
+                        <p class="mt-1 text-amber-700">Please wait about one minute, then try again. This helps prevent abuse.</p>
+                    </div>
+                @endif
+            @endif
+
             <form method="POST" action="{{ route('password.email') }}" class="space-y-5">
                 @csrf
 
@@ -21,7 +31,9 @@
                     <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
                            class="mt-1 block w-full rounded-lg border border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-slate-900 sm:text-sm">
                     @error('email')
-                        <p class="mt-1.5 text-sm text-red-600">{{ $message }}</p>
+                        @if(!str_contains(strtolower($message), 'wait') && !str_contains(strtolower($message), 'retry'))
+                            <p class="mt-1.5 text-sm text-red-600">{{ $message }}</p>
+                        @endif
                     @enderror
                 </div>
 
