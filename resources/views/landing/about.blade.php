@@ -19,5 +19,8 @@
     </div>
     <p class="mt-8 text-slate-600">Get in touch or start your free trial today.</p>
     <a href="{{ route('register') }}" class="mt-4 inline-flex items-center rounded-lg bg-indigo-600 px-6 py-3 text-base font-medium text-white hover:bg-indigo-700">Sign up free</a>
+    <div class="mt-12 pt-8 border-t border-slate-200">
+        <p class="text-sm text-slate-500">Developed by <a href="https://github.com/ShioriiCodes" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-700 hover:text-indigo-600">Kent Daniel E. Dulman</a> — <a href="mailto:kenzunknowntv@gmail.com" class="text-slate-600 hover:text-indigo-600">kenzunknowntv@gmail.com</a></p>
+    </div>
 </section>
 @endsection
